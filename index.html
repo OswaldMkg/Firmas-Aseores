@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Firma de Tabla de Comisiones — RE/MAX TERRA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #CC1520;
+    --red-dark: #990F18;
+    --red-light: #FF2233;
+    --gold: #C9A84C;
+    --off-white: #FAF8F5;
+    --warm-gray: #8A8480;
+    --dark: #1A1714;
+    --card-bg: #FFFFFF;
+    --border: #E8E2DA;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--off-white);
+    color: var(--dark);
+    min-height: 100vh;
+    font-size: 15px;
+  }
+
+  /* ── Header ── */
+  header {
+    background: var(--dark);
+    color: white;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    height: 72px;
+    border-bottom: 3px solid var(--red);
+  }
+
+  .logo-badge {
+    width: 44px; height: 44px;
+    background: var(--red);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: white;
+    flex-shrink: 0;
+  }
+
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  header p { font-size: 0.78rem; color: #aaa; margin-top: 2px; font-weight: 300; }
+
+  /* ── Main layout ── */
+  main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4rem;
+  }
+
+  /* ── Step indicator ── */
+  .steps {
+    display: flex;
+    gap: 0;
+    margin-bottom: 2.5rem;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .step {
+    flex: 1;
+    padding: 0.9rem 1rem;
+    text-align: center;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--warm-gray);
+    border-right: 1px solid var(--border);
+    position: relative;
+    transition: all 0.3s;
+  }
+  .step:last-child { border-right: none; }
+  .step.active { background: var(--red); color: white; }
+  .step.done { background: #f0faf0; color: #2e7d32; }
+  .step-num {
+    display: block;
+    font-size: 0.65rem;
+    opacity: 0.7;
+    margin-bottom: 2px;
+  }
+
+  /* ── Section cards ── */
+  .card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.4s ease;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    margin-bottom: 0.4rem;
+    color: var(--dark);
+  }
+  .card-sub {
+    font-size: 0.8rem;
+    color: var(--warm-gray);
+    margin-bottom: 1.5rem;
+  }
+
+  /* ── Name selector ── */
+  .select-wrap { position: relative; }
+  .select-wrap select {
+    width: 100%;
+    padding: 0.85rem 3rem 0.85rem 1rem;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    appearance: none;
+    background: white;
+    color: var(--dark);
+    cursor: pointer;
+    transition: border-color 0.2s;
+    font-weight: 500;
+  }
+  .select-wrap select:focus { outline: none; border-color: var(--red); }
+  .select-arrow {
+    position: absolute; right: 1rem; top: 50%; transform: translateY(-50%);
+    pointer-events: none; color: var(--warm-gray);
+  }
+
+  /* ── Commission table ── */
+  .table-scroll { overflow-x: auto; border-radius: 10px; border: 1px solid var(--border); }
+  .comm-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+  }
+  .comm-table th {
+    background: var(--dark);
+    color: white;
+    padding: 0.65rem 0.9rem;
+    text-align: left;
+    font-weight: 500;
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .comm-table td {
+    padding: 0.6rem 0.9rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+    line-height: 1.4;
+  }
+  .comm-table tr:last-child td { border-bottom: none; }
+  .comm-table tr:nth-child(even) td { background: #faf8f5; }
+  .pct {
+    font-weight: 700;
+    color: var(--red);
+    font-variant-numeric: tabular-nums;
+  }
+  .section-header td {
+    background: var(--red) !important;
+    color: white;
+    font-weight: 600;
+    font-size: 0.75rem;
+    letter-spacing: 0.03em;
+    padding: 0.45rem 0.9rem;
+  }
+  .note-row td {
+    background: #FFF8E1 !important;
+    color: #7a6000;
+    font-style: italic;
+    font-size: 0.75rem;
+    border-top: 1px solid #ffe082;
+  }
+
+  /* ── Canvas signature ── */
+  .sig-wrap {
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    background: white;
+    position: relative;
+  }
+  .sig-label {
+    position: absolute;
+    bottom: 0.6rem; left: 1rem;
+    font-size: 0.7rem;
+    color: #ccc;
+    pointer-events: none;
+    user-select: none;
+    font-style: italic;
+  }
+  #signatureCanvas {
+    display: block;
+    width: 100%;
+    height: 180px;
+    cursor: crosshair;
+    touch-action: none;
+  }
+  .sig-controls {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+  }
+
+  /* ── Confirmation checkbox ── */
+  .confirm-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    background: #FFF3F3;
+    border: 1px solid #FFCDD2;
+    border-radius: 10px;
+    padding: 1rem 1.2rem;
+    margin-top: 1.5rem;
+  }
+  .confirm-box input[type=checkbox] {
+    width: 18px; height: 18px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    accent-color: var(--red);
+    cursor: pointer;
+  }
+  .confirm-box label {
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: #600;
+    cursor: pointer;
+  }
+
+  /* ── Buttons ── */
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.7rem 1.4rem;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-ghost {
+    background: white;
+    border: 1.5px solid var(--border);
+    color: var(--warm-gray);
+  }
+  .btn-ghost:hover { border-color: #aaa; color: var(--dark); }
+  .btn-primary {
+    background: var(--red);
+    color: white;
+  }
+  .btn-primary:hover { background: var(--red-dark); transform: translateY(-1px); }
+  .btn-primary:disabled { background: #ccc; cursor: not-allowed; transform: none; }
+  .btn-gold {
+    background: var(--gold);
+    color: white;
+  }
+  .btn-gold:hover { filter: brightness(1.1); }
+
+  .submit-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  .submit-hint { font-size: 0.78rem; color: var(--warm-gray); }
+
+  /* ── Success screen ── */
+  #successScreen {
+    display: none;
+    text-align: center;
+    padding: 4rem 2rem;
+  }
+  .check-circle {
+    width: 72px; height: 72px;
+    background: #2e7d32;
+    border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    margin-bottom: 1.5rem;
+    animation: popIn 0.5s cubic-bezier(0.175,0.885,0.32,1.275);
+  }
+  @keyframes popIn {
+    from { transform: scale(0); } to { transform: scale(1); }
+  }
+  .check-circle svg { width: 36px; height: 36px; stroke: white; fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  #successScreen h2 { font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: 0.5rem; }
+  #successScreen p { color: var(--warm-gray); margin-bottom: 2rem; }
+  .json-box {
+    background: var(--dark);
+    color: #7ec8a0;
+    border-radius: 10px;
+    padding: 1.25rem;
+    text-align: left;
+    font-family: 'Courier New', monospace;
+    font-size: 0.78rem;
+    line-height: 1.6;
+    word-break: break-all;
+    white-space: pre-wrap;
+    max-height: 260px;
+    overflow-y: auto;
+    margin-bottom: 1.5rem;
+  }
+  .download-note {
+    font-size: 0.8rem;
+    color: var(--warm-gray);
+    background: #f0f4ff;
+    border: 1px solid #c5d0ff;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    margin-top: 1rem;
+    text-align: left;
+  }
+
+  /* ── Hidden ── */
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-badge">R</div>
+  <div>
+    <h1>RE/MAX TERRA — Tabla de Comisiones 2026</h1>
+    <p>Firma electrónica de conocimiento y aceptación</p>
+  </div>
+</header>
+
+<main>
+
+  <!-- Steps -->
+  <div class="steps">
+    <div class="step active" id="step1El"><span class="step-num">PASO 1</span>Seleccionar asesor</div>
+    <div class="step" id="step2El"><span class="step-num">PASO 2</span>Revisar tabla</div>
+    <div class="step" id="step3El"><span class="step-num">PASO 3</span>Firmar y confirmar</div>
+  </div>
+
+  <!-- STEP 1: SELECT NAME -->
+  <div id="step1">
+    <div class="card">
+      <p class="card-title">¿Cuál es tu nombre?</p>
+      <p class="card-sub">Selecciona tu nombre de la lista del equipo RE/MAX TERRA</p>
+      <div class="select-wrap">
+        <select id="advisorSelect">
+          <option value="">— Selecciona tu nombre —</option>
+          <option>Erik Trotter Bustamante</option>
+          <option>María Elena Romano Pelayo</option>
+          <option>Pilar González Ávila</option>
+          <option>Christian Alvarado Martínez</option>
+          <option>Nidia Gisela García Trujillo</option>
+          <option>Alma Veronica Flores Guzman</option>
+          <option>Christian Díaz Padilla</option>
+          <option>Lorena Ramos Quevedo</option>
+          <option>Marisol Huerta Ruiz</option>
+          <option>Lorena Payan</option>
+          <option>Judith Diosdado Torres</option>
+          <option>Maria de los Angeles Bostal</option>
+          <option>Héctor de la Peña</option>
+          <option>Joel Martínez Rodríguez</option>
+          <option>Susana Ávila Basalrua</option>
+          <option>Marilú Jasso Reinoso</option>
+          <option>Ivette Camacho</option>
+          <option>Alberto Flores Gómez</option>
+          <option>Mariana Vega</option>
+          <option>Ana Escamilla</option>
+          <option>Luis Alcantar</option>
+          <option>Adriana Calva</option>
+          <option>Adriana Regalado</option>
+          <option>Luis Eduardo Duval</option>
+          <option>Martha Ochoa</option>
+          <option>Lucía Calderón</option>
+          <option>Sonia González</option>
+          <option>Fernando Chávez</option>
+        </select>
+        <span class="select-arrow">▾</span>
+      </div>
+      <div style="margin-top:1.5rem; display:flex; justify-content:flex-end;">
+        <button class="btn btn-primary" onclick="goStep2()" id="btnStep2" disabled>Continuar →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 2: VIEW TABLE -->
+  <div id="step2" class="hidden">
+    <div class="card">
+      <p class="card-title">Tabla de Comisiones — Ejemplo base: $100,000</p>
+      <p class="card-sub">Lee con atención cada escenario antes de firmar</p>
+      <div class="table-scroll">
+        <table class="comm-table">
+          <thead>
+            <tr>
+              <th>Notas / Referencia</th>
+              <th>% Comisión</th>
+              <th>Concepto / Beneficiario</th>
+              <th>Monto (base $100k)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Propiedades CONS -->
+            <tr class="section-header"><td colspan="4">PROPIEDADES CONS — Caso 1</td></tr>
+            <tr><td></td><td class="pct">50%</td><td>Oficina RE/MAX TERRA</td><td>$50,000</td></tr>
+            <tr><td></td><td class="pct">25%</td><td>Referido al asesor interno que traiga al cliente</td><td>$25,000</td></tr>
+            <tr><td></td><td class="pct">25%</td><td>Consuelo Ramírez — trae la propiedad</td><td>$25,000</td></tr>
+            <!-- Asesor interno -->
+            <tr class="section-header"><td colspan="4">ASESOR INTERNO RE/MAX TERRA</td></tr>
+            <tr><td></td><td class="pct">50%</td><td>Oficina RE/MAX TERRA</td><td>$50,000</td></tr>
+            <tr><td></td><td class="pct">50%</td><td>Asesor interno RE/MAX TERRA</td><td>$50,000</td></tr>
+            <!-- Asesor con otro RE/MAX -->
+            <tr class="section-header"><td colspan="4">ASESOR RE/MAX TERRA CON ASESOR RE/MAX (externo)</td></tr>
+            <tr><td></td><td class="pct">50%</td><td>Oficina RE/MAX TERRA</td><td>$50,000</td></tr>
+            <tr><td></td><td class="pct">25%</td><td>Asesor interno RE/MAX TERRA</td><td>$25,000</td></tr>
+            <tr><td></td><td class="pct">12.5%</td><td>Asesor externo RE/MAX</td><td>$12,500</td></tr>
+            <tr><td></td><td class="pct">12.5%</td><td>Oficina externa RE/MAX</td><td>$12,500</td></tr>
+            <!-- Team Líder -->
+            <tr class="section-header"><td colspan="4">TEAM LÍDER RE/MAX TERRA</td></tr>
+            <tr><td></td><td class="pct">30%</td><td>Oficina RE/MAX TERRA</td><td>$30,000</td></tr>
+            <tr><td></td><td class="pct">70%</td><td>Team Líder RE/MAX TERRA</td><td>$70,000</td></tr>
+            <!-- Escalatorios -->
+            <tr class="section-header"><td colspan="4">ASESOR CON CUMPLIMIENTO DE METAS 360 (Escalatorios)</td></tr>
+            <tr><td></td><td class="pct">40%</td><td>Oficina RE/MAX TERRA</td><td>$40,000</td></tr>
+            <tr><td></td><td class="pct">60%</td><td>Asesor con cumplimiento de metas 360</td><td>$60,000</td></tr>
+            <!-- Operación compartida externo + interno -->
+            <tr class="section-header"><td colspan="4">ASESOR EXTERNO + ASESOR INTERNO (Operación compartida)</td></tr>
+            <tr><td></td><td class="pct">50%</td><td>Asesor externo</td><td>$50,000</td></tr>
+            <tr><td></td><td class="pct">25%</td><td>Oficina RE/MAX TERRA</td><td>$25,000</td></tr>
+            <tr><td></td><td class="pct">25%</td><td>Asesor Interno RE/MAX TERRA</td><td>$25,000</td></tr>
+            <!-- Con referido -->
+            <tr class="section-header"><td colspan="4">ASESOR RE/MAX TERRA CON OTRO ASESOR RE/MAX TERRA Y REFERIDO</td></tr>
+            <tr><td>50% de la comisión total</td><td class="pct">50%</td><td>Oficina RE/MAX TERRA</td><td>$50,000</td></tr>
+            <tr><td>25% menos 25% del referido</td><td class="pct">18.75%</td><td>Asesor interno RE/MAX TERRA</td><td>$18,750</td></tr>
+            <tr><td>25% menos 25% del referido</td><td class="pct">18.75%</td><td>Asesor interno RE/MAX TERRA</td><td>$18,750</td></tr>
+            <tr><td></td><td class="pct">12.5%</td><td>Referido</td><td>$12,500</td></tr>
+            <!-- RE/MAX y referido -->
+            <tr class="section-header"><td colspan="4">ASESOR RE/MAX Y REFERIDO (Vendedor / Comprador)</td></tr>
+            <tr><td>50% del total de comisión</td><td class="pct">50%</td><td>Oficina / Asesor Externo RE/MAX</td><td>$50,000</td></tr>
+            <tr><td>50% del 50% menos 25% del referido</td><td class="pct">18.75%</td><td>Asesor interno RE/MAX TERRA</td><td>$18,750</td></tr>
+            <tr><td>50% del 50% menos 25% del referido</td><td class="pct">18.75%</td><td>Oficina RE/MAX TERRA</td><td>$18,750</td></tr>
+            <tr><td>25% del 50%</td><td class="pct">12.5%</td><td>Referido</td><td>$12,500</td></tr>
+            <!-- Notas -->
+            <tr class="note-row"><td colspan="4">📌 Nota 1: Para tripartitos entre asesores internos RE/MAX TERRA, la oficina se queda con el 50% de la comisión y el otro 50% es arreglo entre ambos asesores internos. La oficina no tendrá injerencia en su negociación.</td></tr>
+            <tr class="note-row"><td colspan="4">📌 Nota 2: Esta información también se encuentra en el manual.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="display:flex; justify-content:space-between; margin-top:1.5rem; flex-wrap:wrap; gap:1rem;">
+        <button class="btn btn-ghost" onclick="goStep1()">← Regresar</button>
+        <button class="btn btn-primary" onclick="goStep3()">He leído la tabla → Firmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 3: SIGN -->
+  <div id="step3" class="hidden">
+    <div class="card">
+      <p class="card-title">Firma aquí</p>
+      <p class="card-sub">Usa tu dedo o ratón para firmar. Tu firma quedará registrada con fecha y hora.</p>
+      <div class="sig-wrap">
+        <canvas id="signatureCanvas"></canvas>
+        <span class="sig-label">Firma aquí ↑</span>
+      </div>
+      <div class="sig-controls">
+        <button class="btn btn-ghost" onclick="clearCanvas()">✕ Borrar firma</button>
+      </div>
+
+      <div class="confirm-box">
+        <input type="checkbox" id="confirmCheck" onchange="toggleSubmit()">
+        <label for="confirmCheck">
+          He leído, entendido y acepto la <strong>Tabla de Comisiones 2026</strong> de RE/MAX TERRA en todos sus escenarios. Confirmo que esta firma es un registro válido de mi conformidad.
+        </label>
+      </div>
+
+      <div class="submit-row">
+        <button class="btn btn-ghost" onclick="goStep2()">← Revisar tabla</button>
+        <div style="display:flex; flex-direction:column; align-items:flex-end; gap:0.4rem;">
+          <button class="btn btn-primary" id="btnSubmit" disabled onclick="submitSignature()">
+            ✓ Confirmar firma
+          </button>
+          <span class="submit-hint" id="submitHint">Firma y activa la casilla para continuar</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUCCESS -->
+  <div id="successScreen">
+    <div class="check-circle">
+      <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+    </div>
+    <h2>¡Firma registrada!</h2>
+    <p id="successMsg"></p>
+
+    <p style="font-size:0.85rem; font-weight:600; text-align:left; margin-bottom:0.5rem; color: var(--dark);">Datos de tu firma (JSON):</p>
+    <div class="json-box" id="jsonDisplay"></div>
+
+    <button class="btn btn-primary" onclick="downloadJSON()" style="margin-bottom:0.75rem;">⬇ Descargar mi JSON de firma</button>
+
+    <div class="download-note">
+      <strong>¿Qué hago con este archivo?</strong><br>
+      Envía el archivo JSON descargado a tu coordinadora de equipo o a Oswald para que lo registre en el sistema. El archivo contiene tu nombre, fecha/hora y firma digital.
+    </div>
+  </div>
+
+</main>
+
+<script>
+// ─── Advisors & state ───────────────────────────────────────────────
+const select = document.getElementById('advisorSelect');
+const btnStep2 = document.getElementById('btnStep2');
+let currentAdvisor = '';
+let signatureData = null;
+let lastJSON = null;
+
+select.addEventListener('change', () => {
+  btnStep2.disabled = !select.value;
+});
+
+function goStep1() {
+  setStep(1);
+}
+function goStep2() {
+  currentAdvisor = select.value;
+  setStep(2);
+}
+function goStep3() {
+  setStep(3);
+  initCanvas();
+}
+
+function setStep(n) {
+  document.getElementById('step1').classList.toggle('hidden', n !== 1);
+  document.getElementById('step2').classList.toggle('hidden', n !== 2);
+  document.getElementById('step3').classList.toggle('hidden', n !== 3);
+  document.getElementById('successScreen').style.display = 'none';
+
+  [1,2,3].forEach(i => {
+    const el = document.getElementById('step' + i + 'El');
+    el.className = 'step' + (i < n ? ' done' : i === n ? ' active' : '');
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ─── Canvas signature ────────────────────────────────────────────────
+let canvas, ctx, drawing = false, hasSig = false;
+
+function initCanvas() {
+  canvas = document.getElementById('signatureCanvas');
+  ctx = canvas.getContext('2d');
+
+  // High-DPI
+  const rect = canvas.getBoundingClientRect();
+  canvas.width = rect.width * window.devicePixelRatio;
+  canvas.height = rect.height * window.devicePixelRatio;
+  ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+
+  ctx.strokeStyle = '#1A1714';
+  ctx.lineWidth = 2.2;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+
+  // Mouse
+  canvas.addEventListener('mousedown', startDraw);
+  canvas.addEventListener('mousemove', draw);
+  canvas.addEventListener('mouseup', endDraw);
+  canvas.addEventListener('mouseleave', endDraw);
+
+  // Touch
+  canvas.addEventListener('touchstart', e => { e.preventDefault(); startDraw(e.touches[0]); }, { passive: false });
+  canvas.addEventListener('touchmove',  e => { e.preventDefault(); draw(e.touches[0]); },      { passive: false });
+  canvas.addEventListener('touchend',   e => { e.preventDefault(); endDraw(); },                { passive: false });
+}
+
+function getPos(e) {
+  const rect = canvas.getBoundingClientRect();
+  return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+}
+
+function startDraw(e) {
+  drawing = true;
+  const p = getPos(e);
+  ctx.beginPath();
+  ctx.moveTo(p.x, p.y);
+}
+function draw(e) {
+  if (!drawing) return;
+  hasSig = true;
+  const p = getPos(e);
+  ctx.lineTo(p.x, p.y);
+  ctx.stroke();
+  toggleSubmit();
+}
+function endDraw() { drawing = false; }
+
+function clearCanvas() {
+  if (!canvas) return;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  hasSig = false;
+  signatureData = null;
+  toggleSubmit();
+}
+
+function toggleSubmit() {
+  const checked = document.getElementById('confirmCheck').checked;
+  hasSig = hasSig || (canvas && !isCanvasEmpty());
+  const ready = hasSig && checked;
+  document.getElementById('btnSubmit').disabled = !ready;
+  document.getElementById('submitHint').textContent = ready
+    ? '¡Listo para confirmar!'
+    : (!hasSig ? 'Primero firma en el recuadro' : 'Activa la casilla de confirmación');
+}
+
+function isCanvasEmpty() {
+  if (!canvas) return true;
+  const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+  return !data.some(v => v !== 0);
+}
+
+// ─── Submit ──────────────────────────────────────────────────────────
+function submitSignature() {
+  if (!hasSig) return;
+  signatureData = canvas.toDataURL('image/png');
+
+  const now = new Date();
+  const record = {
+    asesor: currentAdvisor,
+    fecha: now.toLocaleDateString('es-MX', { year:'numeric', month:'long', day:'numeric' }),
+    hora: now.toLocaleTimeString('es-MX'),
+    timestamp_iso: now.toISOString(),
+    firma_base64_png: signatureData,
+    documento: "Tabla de Comisiones 2026 — RE/MAX TERRA",
+    version: "2026-v1"
+  };
+
+  lastJSON = record;
+
+  // Show success
+  document.getElementById('step1').classList.add('hidden');
+  document.getElementById('step2').classList.add('hidden');
+  document.getElementById('step3').classList.add('hidden');
+  const ss = document.getElementById('successScreen');
+  ss.style.display = 'block';
+
+  document.getElementById('successMsg').textContent =
+    `${currentAdvisor} — ${record.fecha} a las ${record.hora}`;
+
+  const displayRecord = { ...record };
+  displayRecord.firma_base64_png = displayRecord.firma_base64_png.substring(0, 80) + '... [imagen completa en el archivo]';
+  document.getElementById('jsonDisplay').textContent = JSON.stringify(displayRecord, null, 2);
+
+  [1,2,3].forEach(i => document.getElementById('step'+i+'El').className = 'step done');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function downloadJSON() {
+  if (!lastJSON) return;
+  const filename = `firma_${lastJSON.asesor.replace(/\s+/g, '_')}_${new Date().toISOString().split('T')[0]}.json`;
+  const blob = new Blob([JSON.stringify(lastJSON, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename; a.click();
+  URL.revokeObjectURL(url);
+}
+</script>
+</body>
+</html>
